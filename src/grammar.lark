@@ -1,0 +1,76 @@
+
+// grammar.lark
+
+// Programa: una o varias instrucciones
+start: statement*
+
+?statement: let_decl
+          | print_stmt
+          | expr_stmt
+
+// Declaración de variables
+let_decl: "let" NAME ":" type "=" expr ";"
+
+type: "Int"       -> int_type
+    | "Float"     -> float_type
+    | "Bool"      -> bool_type
+    | "Vector"    -> vector_type
+    | "Expr"      -> expr_type
+
+// Instrucción de impresión
+print_stmt: "print" "(" expr ")" ";"
+
+// Una expresión también puede ser una instrucción
+expr_stmt: expr ";"
+
+// Expresiones matemáticas y comparaciones
+?expr: comparison
+
+?comparison: sum
+           | sum "==" sum  -> equal
+           | sum "!=" sum  -> not_equal
+           | sum ">" sum   -> greater
+           | sum "<" sum   -> less
+           | sum ">=" sum  -> greater_equal
+           | sum "<=" sum  -> less_equal
+
+?sum: product
+    | sum "+" product -> add
+    | sum "-" product -> subtract
+
+?product: power
+        | product "*" power -> multiply
+        | product "/" power -> divide
+
+?power: unary
+      | unary "^" power -> power
+
+?unary: atom
+      | "-" unary -> negate
+      | "+" unary -> positive
+
+// Elementos básicos
+?atom: NUMBER          -> number
+     | NAME            -> variable
+     | "(" expr ")"
+     | vector
+     | function_call
+
+// Vectores
+vector: "[" [expr ("," expr)*] "]"
+
+// Llamadas a funciones
+function_call: NAME "(" [arguments] ")"
+
+arguments: expr ("," expr)*
+
+// Tokens
+NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+
+NUMBER: /[0-9]+(\.[0-9]+)?/
+
+%import common.WS
+%ignore WS
+
+// Comentarios de una línea
+%ignore /\/\/[^\n]*/
