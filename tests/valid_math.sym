@@ -1,0 +1,10 @@
+
+let x: Int = 5;
+let y: Float = 3.5;
+
+print(x + y);
+print(x * 2);
+
+diff(x ^ 2, x);
+simplify(2 + 3 * 4);
+eval(x ^ 2);
