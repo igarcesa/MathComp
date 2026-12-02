@@ -1,0 +1,2 @@
+// Error sintáctico: falta la expresión después del signo =
+let x: Int = ;

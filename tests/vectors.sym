@@ -1,0 +1,10 @@
+// Operaciones con vectores 
+let v: Vector = [1, 2, 3];
+let w: Vector = [4, 5, 6];
+
+print(v);
+print(v + w);
+print(w - v);
+print(2 * v);
+print(w / 2);
+print(v * 0);

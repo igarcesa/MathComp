@@ -1,0 +1,5 @@
+// Error semántico: no se puede sumar Int con Vector
+let x: Int = 5;
+let y: Vector = [1, 2, 3];
+
+print(x + y);
