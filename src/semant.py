@@ -177,6 +177,23 @@ class SemanticAnalyzer:
 
             # Operaciones aritméticas
             if operator in {"+", "-", "*", "/", "^"}:
+                # Operaciones con vectores
+                if "Vector" in {left_type, right_type}:
+                    scalars = {"Int", "Float"}
+                    if operator in {"+", "-"} and left_type == right_type == "Vector":
+                        return "Vector"
+                    if operator == "*" and (
+                        (left_type == "Vector" and right_type in scalars)
+                        or (left_type in scalars and right_type == "Vector")
+                    ):
+                        return "Vector"
+                    if operator == "/" and left_type == "Vector" and right_type in scalars:
+                        return "Vector"
+                    self.errors.append(
+                        f"Operación '{operator}' no válida "
+                        f"entre {left_type} y {right_type}."
+                    )
+                    return None
 
                 numeric_types = {"Int", "Float", "Expr"}
 
@@ -239,6 +256,9 @@ class SemanticAnalyzer:
 
             if operand_type in {"Int", "Float", "Expr"}:
                 return operand_type
+
+            if operand_type == "Vector" and expression.operator == "-":
+                return "Vector"
 
             self.errors.append(
                 f"Operación unaria '{expression.operator}' "
