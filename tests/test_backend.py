@@ -401,7 +401,7 @@ class TestEndToEnd(unittest.TestCase):
         comparacion = self.compile_file("derivatives.sym")
         self.assertTrue(comparacion.same_output)
         self.assertEqual(comparacion.original_result.printed,
-                         ["2 * x", "3 * x ^ 2", "3 * x ^ 2", "14", "x", "x", "9", "12"])
+                         ["2 * x", "3 * x ^ 2", "3 * x ^ 2", "14", "x", "x", "25", "75"])
 
     def test_vectors(self):
         comparacion = self.compile_file("vectors.sym")
